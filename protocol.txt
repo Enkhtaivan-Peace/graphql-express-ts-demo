@@ -1,1 +1,16 @@
-node: 20.11.0
+node version: 20.11.0
+
+ажлын урсгал: 
+1. apollo-server дээр query тодорхойлж өгөх
+2. schema.graphql файл дээр ажиллах
+3. resolver нэмэх
+4. controller бичих
+
+// db рүү table migration хийх
+npx tsc ./src/graphql/database/script-create-db.ts
+
+// db рүү dummy data нэмэх
+npx tsc ./src/graphql/database/insert-jobs.ts
+
+
+санамж:  backend - талаас явуулах алдааны message - үүдийг hacker - уудаас хамгаалахын тулд албаар бүрхэг эсвэл заримдаа буруу явуулах шаардлагатай болдог.

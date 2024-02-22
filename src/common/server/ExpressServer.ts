@@ -14,6 +14,7 @@ import { userRoutes } from '../../entities/user/user.routes'
 import { adminRoutes } from '../../entities/admin/admin.routes'
 import { error } from '../error/error'
 import { todoRoutes } from '../../entities/todo/todo.routes'
+// import { graphQLRoutes } from "../../graphql/graphQlRoutes";
 
 export class ExpressServer {
     private app: Express
@@ -32,7 +33,9 @@ export class ExpressServer {
     public getHttpServer(): HttpServer {
         return this.httpServer
     }
-
+    public getExppressServer(): Express {
+        return this.app
+    }
     public startServer(): void {
         void start(this.httpServer, this.port)
     }
@@ -53,6 +56,7 @@ export class ExpressServer {
         courseRoutes(this.app)
         userRoutes(this.app)
         adminRoutes(this.app)
+    // graphQLRoutes(this.app, this.httpServer);
     }
 
     public errorHandlers() {

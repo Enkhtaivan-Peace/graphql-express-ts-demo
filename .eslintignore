@@ -2,3 +2,6 @@ node_modules/
 build
 cli
 src/common/logger/access.log
+src/graphql/generated-types.ts
+**/*.graphql
+***.sqlite

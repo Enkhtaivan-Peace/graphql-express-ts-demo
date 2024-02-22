@@ -1,9 +1,10 @@
-import "module-alias/register";
-// import { ApolloServer } from '@apollo/server'
-// import { loadFiles } from '@graphql-tools/load-files'
-import { ExpressServer } from "./common/express/ExpressServer";
+// import "module-alias/register";
+import { ExpressServer } from './common/server/ExpressServer'
+import { graphQLServer } from './graphql/graphQlRoutes'
 
-const port = process.env.PORT || 8001;
+const port = process.env.PORT || 8001
 
-const expressServer = new ExpressServer(port);
-expressServer.startServer();
+const expressServer = new ExpressServer(port)
+expressServer.startServer()
+
+graphQLServer(expressServer.getExppressServer(), expressServer.getHttpServer())
