@@ -1,0 +1,12 @@
+type Admin {
+  id: ID!
+  name: String!
+  email: String!
+  password: String!
+  role: String!
+  deletionDate: String!
+}
+
+type Query {
+  getAdmins: [Admin!]!
+}

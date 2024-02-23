@@ -1,1 +1,2 @@
-console.log('a')
+export * from './category.query'
+export * from './course.query'

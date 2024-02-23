@@ -1,0 +1,47 @@
+type Course {
+  id: ID!
+  name: String!
+  code: String
+  slug: String
+  initialPrice: Int
+  price: Int
+  seen: Int
+  photo: String
+  author: String
+  video_length: String
+  description: String
+  purchaseCount: Int
+  lessonCount: Int
+  avgRate: Int
+  totalRateCount: Int
+  deletionDate: String
+  category: Category
+  admin: Admin
+}
+
+input AddCourseInput {
+  name: String!
+  code: String
+  initialPrice: Int
+  price: Int
+  seen: Int
+  photo: String
+  author: String
+  video_length: String
+  description: String
+  purchaseCount: Int
+  lessonCount: Int
+  avgRate: Int
+  totalRateCount: Int
+  deletionDate: String
+  categoryId: Int
+  adminId: Int
+}
+
+type Query {
+  getCourses: [Course]
+}
+
+type Mutation {
+  saveCourse(input: AddCourseInput): Course
+}

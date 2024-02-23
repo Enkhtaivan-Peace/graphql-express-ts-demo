@@ -1,10 +1,11 @@
-// import "module-alias/register";
 import { ExpressServer } from './common/server/ExpressServer'
-import { graphQLServer } from './graphql/graphQlRoutes'
+const port = process.env.PORT || 4000
 
-const port = process.env.PORT || 8001
+async function main() {
+    const expressServer = new ExpressServer(port)
+    await expressServer.initApolloServer()
+    await expressServer.startServer()
+}
 
-const expressServer = new ExpressServer(port)
-expressServer.startServer()
-
-graphQLServer(expressServer.getExppressServer(), expressServer.getHttpServer())
+main()
+// graphQLServer(expressServer.getExppressServer(), expressServer.getHttpServer())

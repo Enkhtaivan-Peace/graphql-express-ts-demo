@@ -1,0 +1,20 @@
+type Category {
+  id: ID!
+  name: String!
+  slug: String
+  description: String
+  photo: String
+  deletionDate: String
+  courses: [Course]
+}
+input AddCategoryInput {
+  name: String!
+  description: String
+  photo: String
+}
+type Query {
+  getCategories: [Category]
+}
+type Mutation {
+  saveCategory(input: AddCategoryInput): Admin
+}

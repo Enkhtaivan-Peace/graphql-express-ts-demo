@@ -1,4 +1,4 @@
-import { GraphQLResolveInfo } from 'graphql'
+import { GraphQLResolveInfo } from 'graphql';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
 export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
@@ -6,7 +6,6 @@ export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: 
 export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
 export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
-export type RequireFields<T, K extends keyof T> = Omit<T, K> & { [P in K]-?: NonNullable<T[P]> };
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: { input: string; output: string; }
@@ -16,78 +15,95 @@ export type Scalars = {
   Float: { input: number; output: number; }
 };
 
-export type Company = {
-  __typename?: 'Company';
-  description?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  jobs?: Maybe<Array<Job>>;
-  name: Scalars['String']['output'];
-};
-
-export type CreateJobInput = {
+export type AddCategoryInput = {
   description?: InputMaybe<Scalars['String']['input']>;
-  title: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+  photo?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type Job = {
-  __typename?: 'Job';
-  company?: Maybe<Company>;
-  date?: Maybe<Scalars['String']['output']>;
+export type AddCourseInput = {
+  adminId?: InputMaybe<Scalars['Int']['input']>;
+  author?: InputMaybe<Scalars['String']['input']>;
+  avgRate?: InputMaybe<Scalars['Int']['input']>;
+  categoryId?: InputMaybe<Scalars['Int']['input']>;
+  code?: InputMaybe<Scalars['String']['input']>;
+  deletionDate?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  initialPrice?: InputMaybe<Scalars['Int']['input']>;
+  lessonCount?: InputMaybe<Scalars['Int']['input']>;
+  name: Scalars['String']['input'];
+  photo?: InputMaybe<Scalars['String']['input']>;
+  price?: InputMaybe<Scalars['Int']['input']>;
+  purchaseCount?: InputMaybe<Scalars['Int']['input']>;
+  seen?: InputMaybe<Scalars['Int']['input']>;
+  totalRateCount?: InputMaybe<Scalars['Int']['input']>;
+  video_length?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Admin = {
+  __typename?: 'Admin';
+  deletionDate: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  name: Scalars['String']['output'];
+  password: Scalars['String']['output'];
+  role: Scalars['String']['output'];
+};
+
+export type Category = {
+  __typename?: 'Category';
+  courses?: Maybe<Array<Maybe<Course>>>;
+  deletionDate?: Maybe<Scalars['String']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  title: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  photo?: Maybe<Scalars['String']['output']>;
+  slug?: Maybe<Scalars['String']['output']>;
+};
+
+export type Course = {
+  __typename?: 'Course';
+  admin?: Maybe<Admin>;
+  author?: Maybe<Scalars['String']['output']>;
+  avgRate?: Maybe<Scalars['Int']['output']>;
+  category?: Maybe<Category>;
+  code?: Maybe<Scalars['String']['output']>;
+  deletionDate?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  initialPrice?: Maybe<Scalars['Int']['output']>;
+  lessonCount?: Maybe<Scalars['Int']['output']>;
+  name: Scalars['String']['output'];
+  photo?: Maybe<Scalars['String']['output']>;
+  price?: Maybe<Scalars['Int']['output']>;
+  purchaseCount?: Maybe<Scalars['Int']['output']>;
+  seen?: Maybe<Scalars['Int']['output']>;
+  slug?: Maybe<Scalars['String']['output']>;
+  totalRateCount?: Maybe<Scalars['Int']['output']>;
+  video_length?: Maybe<Scalars['String']['output']>;
 };
 
 export type Mutation = {
   __typename?: 'Mutation';
-  createJob?: Maybe<Job>;
-  deleteJob?: Maybe<Job>;
-  updateJob?: Maybe<Job>;
+  saveCategory?: Maybe<Admin>;
+  saveCourse?: Maybe<Course>;
 };
 
 
-export type MutationCreateJobArgs = {
-  input: CreateJobInput;
+export type MutationSaveCategoryArgs = {
+  input?: InputMaybe<AddCategoryInput>;
 };
 
 
-export type MutationDeleteJobArgs = {
-  id: Scalars['String']['input'];
-};
-
-
-export type MutationUpdateJobArgs = {
-  input?: InputMaybe<UpdateJobInput>;
+export type MutationSaveCourseArgs = {
+  input?: InputMaybe<AddCourseInput>;
 };
 
 export type Query = {
   __typename?: 'Query';
-  company?: Maybe<Company>;
-  job?: Maybe<Job>;
-  jobs?: Maybe<Array<Job>>;
-  totalJobCount: Scalars['Int']['output'];
-};
-
-
-export type QueryCompanyArgs = {
-  id: Scalars['ID']['input'];
-};
-
-
-export type QueryJobArgs = {
-  id: Scalars['ID']['input'];
-};
-
-
-export type QueryJobsArgs = {
-  limit?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-};
-
-export type UpdateJobInput = {
-  description?: InputMaybe<Scalars['String']['input']>;
-  id: Scalars['String']['input'];
-  title?: InputMaybe<Scalars['String']['input']>;
+  getAdmins: Array<Admin>;
+  getCategories?: Maybe<Array<Maybe<Category>>>;
+  getCourses?: Maybe<Array<Maybe<Course>>>;
 };
 
 export type WithIndex<TObject> = TObject & Record<string, any>;
@@ -162,65 +178,92 @@ export type DirectiveResolverFn<TResult = {}, TParent = {}, TContext = {}, TArgs
 
 /** Mapping between all available schema types and the resolvers types */
 export type ResolversTypes = ResolversObject<{
+  AddCategoryInput: AddCategoryInput;
+  AddCourseInput: AddCourseInput;
+  Admin: ResolverTypeWrapper<Admin>;
   Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
-  Company: ResolverTypeWrapper<Company>;
-  CreateJobInput: CreateJobInput;
+  Category: ResolverTypeWrapper<Category>;
+  Course: ResolverTypeWrapper<Course>;
   ID: ResolverTypeWrapper<Scalars['ID']['output']>;
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
-  Job: ResolverTypeWrapper<Job>;
   Mutation: ResolverTypeWrapper<{}>;
   Query: ResolverTypeWrapper<{}>;
   String: ResolverTypeWrapper<Scalars['String']['output']>;
-  UpdateJobInput: UpdateJobInput;
 }>;
 
 /** Mapping between all available schema types and the resolvers parents */
 export type ResolversParentTypes = ResolversObject<{
+  AddCategoryInput: AddCategoryInput;
+  AddCourseInput: AddCourseInput;
+  Admin: Admin;
   Boolean: Scalars['Boolean']['output'];
-  Company: Company;
-  CreateJobInput: CreateJobInput;
+  Category: Category;
+  Course: Course;
   ID: Scalars['ID']['output'];
   Int: Scalars['Int']['output'];
-  Job: Job;
   Mutation: {};
   Query: {};
   String: Scalars['String']['output'];
-  UpdateJobInput: UpdateJobInput;
 }>;
 
-export type CompanyResolvers<ContextType = any, ParentType extends ResolversParentTypes['Company'] = ResolversParentTypes['Company']> = ResolversObject<{
-  description?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+export type AdminResolvers<ContextType = any, ParentType extends ResolversParentTypes['Admin'] = ResolversParentTypes['Admin']> = ResolversObject<{
+  deletionDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  email?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
-  jobs?: Resolver<Maybe<Array<ResolversTypes['Job']>>, ParentType, ContextType>;
   name?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  password?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  role?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 }>;
 
-export type JobResolvers<ContextType = any, ParentType extends ResolversParentTypes['Job'] = ResolversParentTypes['Job']> = ResolversObject<{
-  company?: Resolver<Maybe<ResolversTypes['Company']>, ParentType, ContextType>;
-  date?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+export type CategoryResolvers<ContextType = any, ParentType extends ResolversParentTypes['Category'] = ResolversParentTypes['Category']> = ResolversObject<{
+  courses?: Resolver<Maybe<Array<Maybe<ResolversTypes['Course']>>>, ParentType, ContextType>;
+  deletionDate?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   description?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
-  title?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  name?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  photo?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  slug?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
+}>;
+
+export type CourseResolvers<ContextType = any, ParentType extends ResolversParentTypes['Course'] = ResolversParentTypes['Course']> = ResolversObject<{
+  admin?: Resolver<Maybe<ResolversTypes['Admin']>, ParentType, ContextType>;
+  author?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  avgRate?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
+  category?: Resolver<Maybe<ResolversTypes['Category']>, ParentType, ContextType>;
+  code?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  deletionDate?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  description?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  initialPrice?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
+  lessonCount?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
+  name?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  photo?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  price?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
+  purchaseCount?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
+  seen?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
+  slug?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  totalRateCount?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
+  video_length?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 }>;
 
 export type MutationResolvers<ContextType = any, ParentType extends ResolversParentTypes['Mutation'] = ResolversParentTypes['Mutation']> = ResolversObject<{
-  createJob?: Resolver<Maybe<ResolversTypes['Job']>, ParentType, ContextType, RequireFields<MutationCreateJobArgs, 'input'>>;
-  deleteJob?: Resolver<Maybe<ResolversTypes['Job']>, ParentType, ContextType, RequireFields<MutationDeleteJobArgs, 'id'>>;
-  updateJob?: Resolver<Maybe<ResolversTypes['Job']>, ParentType, ContextType, Partial<MutationUpdateJobArgs>>;
+  saveCategory?: Resolver<Maybe<ResolversTypes['Admin']>, ParentType, ContextType, Partial<MutationSaveCategoryArgs>>;
+  saveCourse?: Resolver<Maybe<ResolversTypes['Course']>, ParentType, ContextType, Partial<MutationSaveCourseArgs>>;
 }>;
 
 export type QueryResolvers<ContextType = any, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = ResolversObject<{
-  company?: Resolver<Maybe<ResolversTypes['Company']>, ParentType, ContextType, RequireFields<QueryCompanyArgs, 'id'>>;
-  job?: Resolver<Maybe<ResolversTypes['Job']>, ParentType, ContextType, RequireFields<QueryJobArgs, 'id'>>;
-  jobs?: Resolver<Maybe<Array<ResolversTypes['Job']>>, ParentType, ContextType, Partial<QueryJobsArgs>>;
-  totalJobCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  getAdmins?: Resolver<Array<ResolversTypes['Admin']>, ParentType, ContextType>;
+  getCategories?: Resolver<Maybe<Array<Maybe<ResolversTypes['Category']>>>, ParentType, ContextType>;
+  getCourses?: Resolver<Maybe<Array<Maybe<ResolversTypes['Course']>>>, ParentType, ContextType>;
 }>;
 
 export type Resolvers<ContextType = any> = ResolversObject<{
-  Company?: CompanyResolvers<ContextType>;
-  Job?: JobResolvers<ContextType>;
+  Admin?: AdminResolvers<ContextType>;
+  Category?: CategoryResolvers<ContextType>;
+  Course?: CourseResolvers<ContextType>;
   Mutation?: MutationResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;
 }>;
