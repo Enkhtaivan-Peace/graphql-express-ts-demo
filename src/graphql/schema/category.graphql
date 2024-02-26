@@ -1,6 +1,13 @@
+type Query {
+  getCategories: [Category!]
+}
+type Mutation {
+  saveCategory(input: AddCategoryInput): Admin
+}
+
 type Category {
   id: ID!
-  name: String!
+  name: String
   slug: String
   description: String
   photo: String
@@ -11,10 +18,4 @@ input AddCategoryInput {
   name: String!
   description: String
   photo: String
-}
-type Query {
-  getCategories: [Category]
-}
-type Mutation {
-  saveCategory(input: AddCategoryInput): Admin
 }

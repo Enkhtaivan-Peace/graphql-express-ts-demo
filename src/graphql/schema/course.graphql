@@ -1,3 +1,11 @@
+type Query {
+  getCourses: [Course]
+}
+
+type Mutation {
+  saveCourse(input: AddCourseInput): Course
+}
+
 type Course {
   id: ID!
   name: String!
@@ -36,12 +44,4 @@ input AddCourseInput {
   deletionDate: String
   categoryId: Int
   adminId: Int
-}
-
-type Query {
-  getCourses: [Course]
-}
-
-type Mutation {
-  saveCourse(input: AddCourseInput): Course
 }

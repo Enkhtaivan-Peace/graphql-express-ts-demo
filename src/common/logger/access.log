@@ -69130,3 +69130,7 @@
 ::1 - - [23/Feb/2024:06:47:38 +0000] "GET /graphql HTTP/1.1" 200 3524 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
 ::1 - - [23/Feb/2024:06:52:22 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "http://localhost:4000/graphql" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
 ::1 - - [23/Feb/2024:07:03:40 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "http://localhost:4000/graphql" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+::1 - - [26/Feb/2024:00:55:49 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "http://localhost:8001/graphql" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+::1 - - [26/Feb/2024:03:23:11 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "http://localhost:8001/graphql" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+::1 - - [26/Feb/2024:03:26:48 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "http://localhost:8001/graphql" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"
+::1 - - [26/Feb/2024:03:27:08 +0000] "GET /favicon.ico HTTP/1.1" 404 150 "http://localhost:8001/graphql" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36"

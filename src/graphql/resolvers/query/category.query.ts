@@ -7,6 +7,6 @@ export const getCategories: QueryResolvers<ResolverContext> = async (
     args: any,
     context: any
 ) => {
-    const courses = await getCategoryList()
-    return courses
+    const categories = await getCategoryList()
+    return categories
 }

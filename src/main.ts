@@ -6,8 +6,6 @@ async function main() {
     expressServer.middlewares()
     expressServer.allApis()
     expressServer.errorHandlers()
-    // await expressServer.startServer()
 }
 
 main()
-// graphQLServer(expressServer.getExppressServer(), expressServer.getHttpServer())
