@@ -14,3 +14,14 @@ npx tsc ./src/graphql/database/insert-jobs.ts
 
 
 санамж:  backend - талаас явуулах алдааны message - үүдийг hacker - уудаас хамгаалахын тулд албаар бүрхэг эсвэл заримдаа буруу явуулах шаардлагатай болдог.
+
+graphQl нь backend талдаа нэмэлт код бичилгүйгээр хүссэн төрлийн өгөгдлөө schema - аас харж байгаад дураараа авч болдог.
+гол ойлголтууд:  graphQl Schema ===> query, mutation, subscriptions, resolver functions
+
+graphql - ийн бүх request - үүд post method байдаг.
+graphql бичих 2 төлийн аргачлал байдаг:
+1. imperative - javascript + graphql
+2. declarative - graphQl SDL, + graphQl-tools, apollo, graphQl-yoga, express-graphQl
+
+query - async байдлаар ажиллана
+mutation - sync байдлаао ажиллана
