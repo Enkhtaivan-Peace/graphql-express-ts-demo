@@ -1,9 +1,9 @@
-import { Admin } from "../../features/admin/admin.model";
+import { Admin } from '../../features/admin/admin.model'
 
 export const getAdminList = async () => {
-  const admins = await Admin.findAll();
-  return admins;
-};
+    const admins = await Admin.findAll()
+    return admins
+}
 
 // export const addCategory = async (payload: Category) => {
 //   const category: Category = await Category.create({ ...payload });
