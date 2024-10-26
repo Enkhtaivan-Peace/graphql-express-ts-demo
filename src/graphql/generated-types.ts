@@ -56,7 +56,7 @@ export type Category = {
   deletionDate?: Maybe<Scalars['String']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  name: Scalars['String']['output'];
+  name?: Maybe<Scalars['String']['output']>;
   photo?: Maybe<Scalars['String']['output']>;
   slug?: Maybe<Scalars['String']['output']>;
 };
@@ -102,7 +102,7 @@ export type MutationSaveCourseArgs = {
 export type Query = {
   __typename?: 'Query';
   getAdmins: Array<Admin>;
-  getCategories?: Maybe<Array<Maybe<Category>>>;
+  getCategories?: Maybe<Array<Category>>;
   getCourses?: Maybe<Array<Maybe<Course>>>;
 };
 
@@ -221,7 +221,7 @@ export type CategoryResolvers<ContextType = any, ParentType extends ResolversPar
   deletionDate?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   description?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
-  name?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  name?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   photo?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   slug?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
@@ -256,7 +256,7 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
 
 export type QueryResolvers<ContextType = any, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = ResolversObject<{
   getAdmins?: Resolver<Array<ResolversTypes['Admin']>, ParentType, ContextType>;
-  getCategories?: Resolver<Maybe<Array<Maybe<ResolversTypes['Category']>>>, ParentType, ContextType>;
+  getCategories?: Resolver<Maybe<Array<ResolversTypes['Category']>>, ParentType, ContextType>;
   getCourses?: Resolver<Maybe<Array<Maybe<ResolversTypes['Course']>>>, ParentType, ContextType>;
 }>;
 
